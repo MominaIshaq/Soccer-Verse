@@ -1,0 +1,253 @@
+/* Reset and base styles */
+:root {
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+/* Navbar base: transparent, white text */
+.navbar {
+  background-color: transparent !important;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+  z-index: 1050;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .btn {
+  color: white !important;
+  transition: color 0.4s ease;
+}
+
+/* Navbar hover effect on nav-links */
+.navbar .nav-link:hover {
+  color: #c3c5c4 !important; /* Light blue hover */
+  text-decoration: underline;
+}
+
+/* Navbar fixed shadow and dark text on scroll */
+.navbar.scrolled {
+  background-color: #ffffffdd !important; /* white with transparency */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.scrolled .navbar-brand,
+.navbar.scrolled .nav-link,
+.navbar.scrolled .btn {
+  color: #222 !important;
+}
+
+/* Navbar toggler icon color */
+.navbar.navbar-dark .navbar-toggler-icon {
+  filter: invert(1); /* white icon on transparent bg */
+}
+
+/* Navbar toggler icon dark on scroll */
+.navbar.scrolled .navbar-toggler-icon {
+  filter: none; /* default dark */
+}
+
+/* Carousel base */
+.carousel {
+  position: relative;
+  height: 90vh;
+  max-height: 800px;  /* set a max height for very tall screens */
+  overflow: hidden;
+}
+
+.carousel_inner {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.carousel_inner::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+
+.carousel_item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  z-index: 0;
+}
+
+.carousel_item__active {
+  opacity: 1;
+  z-index: 1;
+  position: relative;
+}
+
+
+/* Carousel images */
+.carousel_img {
+  display: block;
+  height: 100%;         /* fill parent's height */
+  max-width: 100%;      /* restrict max width so it doesn't overflow */
+  object-fit: cover;    /* cover to maintain aspect ratio without distortion */
+  width: 100%;          /* make width 100% to fit container width */
+}
+
+
+/* Carousel caption styling */
+.carousel_caption {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 90%;
+  padding: 2rem 5vw; /* relative padding horizontally */
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  pointer-events: none; /* Allow clicks to pass through */
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+  animation: fadeInUp 1.5s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  animation-delay: 0.3s;
+  animation-fill-mode: forwards;
+  box-sizing: border-box;
+  /* Prevent text overflow */
+  overflow-wrap: break-word;
+}
+
+.carousel_item__active .carousel_caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Carousel caption animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Carousel title */
+.carousel_title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  margin-bottom: 0.5rem;
+}
+
+
+/* Carousel description */
+.carousel_description {
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  line-height: 1.4;
+  font-weight: 400;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.8px;
+  color: #e0e5ff;
+  padding: 0 1rem;
+  word-break: break-word;
+}
+
+
+/* Carousel controls */
+.carousel_control {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.carousel_button {
+  display: block;
+  padding-inline: 1.25rem;
+  font-family: "Raleway", sans-serif;
+  font-size: 2rem;
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 3;
+}
+
+.carousel_button:hover {
+  color: #7fb8ff;
+}
+
+
+/* RESPONSIVE MEDIA QUERIES */
+
+/* Small tablets and large phones */
+@media (max-width: 768px) {
+  .carousel {
+    height: 70vh; /* smaller height */
+  }
+
+  .carousel_caption {
+    padding: 1.5rem 3vw;
+  }
+
+  .carousel_title {
+    font-size: clamp(1.4rem, 5vw, 2.5rem);
+  }
+
+  .carousel_description {
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+    max-width: 90%;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+  .carousel {
+    height: 60vh;
+  }
+
+  .carousel_caption {
+    padding: 1rem 2vw;
+  }
+
+  .carousel_title {
+    font-size: clamp(1.2rem, 6vw, 2rem);
+  }
+
+  .carousel_description {
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    max-width: 95%;
+  }
+}

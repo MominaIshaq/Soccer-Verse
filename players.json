@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Cristiano Ronaldo", "team": "Lions FC", "age": 40, "goals": 18, "img": "./assets/ronaldo.avif" },
+  { "id": 2, "name": "Lionel Messi", "team": "Eagles United", "age": 38, "goals": 12, "img": "./assets/messi.jpg" },
+  { "id": 3, "name": "Kylian Mbappé", "team": "Coastal FC", "age": 26, "goals": 22, "img": "./assets/mbappe.webp" },
+  { "id": 4, "name": "Mohamed Salah", "team": "River City", "age": 33, "goals": 9, "img": "./assets/salah.webp" },
+  { "id": 5, "name": "Jude Victor William Bellingham", "team": "Harbor Town", "age": 22, "goals": 14, "img": "./assets/jude.webp" },
+  { "id": 6, "name": "Vinícius José ", "team": "Valley Rovers", "age": 25, "goals": 7, "img": "./assets/junior.jpg" },
+  { "id": 7, "name": "Pedro González López", "team": "Highland FC", "age": 22, "goals": 15, "img": "./assets/pedri.webp" },
+  { "id": 8, "name": "Robert Lewandowski", "team": "Atlas City", "age": 36, "goals": 5, "img": "./assets/robert.webp" },
+  { "id": 9, "name": "Harry Edward Kane ", "team": "Harbor Town", "age": 32, "goals": 11, "img": "./assets/harry.webp" },
+  { "id": 10, "name": "Masour Ousmane", "team": "Atlas City", "age": 28, "goals": 17, "img": "./assets/ousmen.webp" }
+]
